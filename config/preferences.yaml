@@ -1,0 +1,10 @@
+﻿min_base_salary: 180000
+preferred_locations:
+  - "Remote"
+  - "Seattle"
+  - "Bellevue"
+  - "Hybrid"
+excluded_title_keywords:
+  - "Intern"
+  - "Frontend Only"
+min_match_score: 65

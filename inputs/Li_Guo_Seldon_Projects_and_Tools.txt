@@ -1,0 +1,668 @@
+SELDON PROJECTS AND TOOLS - REFERENCE FOR LI GUO
+Prepared: December 10, 2026
+
+SCOPE AND LIMITATIONS
+This is a repository-wide inventory of Seldon project areas and their
+implementation/development tools, based on the current local checkout.
+It is NOT a claim that Li Guo owns or has personally worked on every project.
+Section 8 separately identifies work supported by Li Guo assignment records.
+Project areas are grouped by source folder, rather than listing every unit-test
+project separately. File types show technologies present, not proof that every
+component is currently deployed or that every tool was personally used.
+Generated output, dependency caches, logs, obj and TestResults are excluded.
+
+1. DATA APPLICATIONS (src\DataApps)
+
+Project / area             Tools and technologies present
+-------------------------  ---------------------------------------------------
+AppUsage                   SCOPE scripts/modules; C#/.NET; JSON configuration.
+  Purpose: Processes application-usage telemetry into events and aggregates.
+AsimovManagement           SCOPE; C#/.NET and tests; CSV; JSON.
+  Purpose: Produces storage health, usage, retention and operational metrics.
+AzureCensus                SCOPE scripts/views; C#/.NET; KQL; PowerShell; XML/JSON.
+  Purpose: Census processing for Azure-related device data.
+Census                     SCOPE scripts/views/modules; C#/.NET and unit tests;
+                           T4 code generation; PowerShell; XML schemas.
+  Purpose: Builds device attributes and state, consolidated snapshots, history
+  and daily changes from telemetry.
+CommonDeviceIds            SCOPE scripts/modules; C#/.NET; JSON.
+  Purpose: Builds shared device-identifier mappings and lookup datasets.
+Cooking                    SCOPE; C#/.NET and tests; JSON; code generation.
+  Purpose: Prepares and processes incoming telemetry into cooked event streams.
+DeviceInventory            SCOPE scripts/modules; C#/.NET and tests;
+                           PowerShell; XML.
+  Purpose: Processes device-inventory data and exposes structured inventory views.
+Dimensions                 SCOPE scripts/views/modules; KQL; C#/.NET and tests;
+                           PowerShell; JSON.
+  Purpose: Builds shared lookup/reference datasets used to enrich telemetry.
+DPSW                       SCOPE scripts/views and SCOPE project; JSON.
+  Purpose: Device-state/program and deletion-related processing/investigation
+  scripts; the acronym's full meaning is not verified here.
+EdpPublish                 SCOPE scripts and SCOPE project; JSON.
+  Purpose: Stages publishing datasets such as application dimensions, tenant
+  profiles, product-key data and the modules catalog.
+EOAutomation               KQL; SCOPE; JSON configuration.
+  Purpose: Data pipelines and queries supporting compliance monitoring,
+  vulnerability ingestion, alerts and access-removal automation.
+Investigations             SCOPE investigation scripts and SCOPE project.
+  Purpose: Ad hoc telemetry investigations, including DMA event-routing checks.
+MasterData                 SQL; SCOPE scripts/views; C#/.NET import tools; JSON.
+  Purpose: Ingests and prepares shared master/reference data, including CPU data.
+PartnerScripts             SCOPE scripts and SCOPE project.
+  Purpose: Partner-specific data-processing scripts; individual scripts define
+  the exact scope.
+PredictiveAnalytics        SCOPE scripts/modules; C#/.NET utility.
+  Purpose: Generates features and predictions for tasks such as OEM serial-number
+  validity and virtual-machine classification.
+Deployment                 TypeScript; Node.js; npm/Yarn; ts-node; ESLint;
+                           ms-dang/ms-edp (1Click); ARM/Ev2 deployment workflow.
+  Purpose: Defines and packages DataApps workflows, resources and monitoring.
+Legacy                     Historical SCOPE scripts/views; C#/.NET; T4;
+                           XML/JSON. Includes legacy AppUsage and ADF projects.
+  Purpose: Retains older application/pipeline implementations; presence does
+  not establish that they are still active.
+
+Shared Common subprojects (src\DataApps\Common):
+- DataCleansing: Applies shared data-cleaning rules.
+  Tools: C#/.NET cleansing engine and tests.
+- GeoLocation: Supplies shared geolocation processing.
+  Tools: C#/.NET geolocation library and tests.
+- MetricsGenerator: Generates pipeline metrics from configurable definitions.
+  Tools: C#/.NET metrics generator and tests; JSON configurations.
+- Parsers: Converts input representations into usable typed data.
+  Tools: C#/.NET parser library and tests.
+- PrivacyTagging: Supports privacy tagging of telemetry data.
+  Tools: C#/.NET privacy-tagging library.
+- Reducers: Supplies shared row-reduction/aggregation components.
+  Tools: C#/.NET reducers and tests.
+- RevIP: Supports IP-based geographic lookup and reference-data publishing.
+  Tools: C#/.NET reverse-IP lookup, publishing tools and tests.
+- RowsetLib: Provides shared helpers for working with rowsets.
+  Tools: C#/.NET rowset library.
+- SchemaAdjuster: Aligns rowsets with declared schemas and generates schemas.
+  Tools: C#/.NET schema adjustment, schema generator and tests.
+- Utilities: Provides reusable processing helpers across DataApps.
+  Tools: C#/.NET utilities and tests.
+
+2. SERVICES (src\Services)
+
+Project / area             Tools and technologies present
+-------------------------  ---------------------------------------------------
+ADFTriggerStateMonitor     C#/.NET and unit tests; JSON.
+  Purpose: Monitors Azure Data Factory trigger states.
+Cosmos.Extensions          C#/.NET libraries and tests; NuGet packaging; CMD.
+  Purpose: Provides reusable extensions for Cosmos/SCOPE integration.
+Cosmos.TextTransform       C#/.NET; T4 templates; tests; NuGet packaging.
+  Purpose: Supports template-driven text/code generation for Cosmos workflows.
+DeletePipeline.V2          C#/.NET; SQL; SCOPE; PowerShell; JSON;
+                           code generation and deployment projects.
+  Purpose: Orchestrates telemetry deletion processing, with discovery,
+  deletion, compaction and acknowledgement components.
+EOAutomation               C#/.NET; AccessRemove and EntraIdentityScan;
+                           unit tests; KQL; JSON.
+  Purpose: Automates access removal and Entra identity scanning.
+GenevaSllCooker            C#/.NET; Geneva list-entity component.
+  Purpose: Supports Geneva SLL cooking with entity-listing and catalog helpers.
+KustoDataIngestion         JSON deployment/configuration artifacts.
+  Purpose: Defines ADF ingestion into Kusto, including table/mapping setup
+  and append/reload workflows.
+Ngp.Delete                 C#/.NET delete library and tests; NuGet; CMD.
+  Purpose: Provides reusable filtering, splitting and transformation components
+  for deletion processing.
+Ngp.Tags                   C#/.NET tagging library and tests; PowerShell; CMD.
+  Purpose: Provides asset/data-map tagging components for NGP processing.
+Ngp.Tools                  C#/.NET; SCOPE; PowerShell; JSON. Includes
+                           RealDeleteLogs and StreamExpirationWebJob.
+  Purpose: Supplies deletion-log and stream-expiration operational utilities.
+Observability              JSON configuration.
+  Purpose: Holds monitoring infrastructure configuration, including a metric
+  uploader Event Grid subscription template.
+ObservabilityDataModeling  C#/.NET Azure Function; Azure Data Factory metadata;
+                           Azure Data Lake; Kusto ingestion; CSV; unit tests.
+  Purpose: Builds pipeline-dependency and latency/SLA models from ADF metadata
+  and ingests results into Kusto for the Seldon report.
+Registry                   C#/.NET Registry API and tests; JSON.
+  Purpose: Exposes registry metadata through an API and data-access layer,
+  including account and event-usage records.
+SecretAgeMonitor           C#/.NET monitoring components; JSON.
+  Purpose: Monitors secret age to support credential-maintenance workflows.
+SLISLOMetricUploader       YAML configuration.
+  Purpose: Holds SLI/SLO metric configuration; the uploader implementation is
+  not established from this folder alone.
+Deployment                 TypeScript; Node.js; npm/Yarn; ESLint;
+                           ms-dang/ms-edp (1Click); ARM/Ev2 deployment workflow.
+  Purpose: Defines deployment workflows and infrastructure for Seldon services.
+
+3. INFRASTRUCTURE AND DATA INGRESS
+
+- src\Infra\Deployment:
+  TypeScript, Node.js, npm/Yarn, ts-node, ESLint, ms-dang/ms-edp,
+  PowerShell integration, and ARM/Ev2 deployment workflow.
+  Purpose: Defines environment-specific platform infrastructure deployments.
+- src\DataIngress\ARM:
+  ARM JSON templates/configuration.
+  Purpose: Defines Azure resources/configuration supporting data ingress.
+- src\FCIB:
+  Checked-in DLL artifacts; project purpose and implementation stack are not
+  established by those binaries alone.
+
+4. ENGINEERING AND OPERATIONS TOOLS (src\Tools)
+
+Project / area             Tools and technologies present
+-------------------------  ---------------------------------------------------
+1PImageMigrationRelated    PowerShell; KQL.
+  Purpose: Supports migration to first-party image galleries and checks
+  migration status and Trusted Launch settings.
+AmeMigration               PowerShell; shell scripts; SCOPE; JSON/CSV.
+  Purpose: Operational migration tooling, including ACL consolidation,
+  permission validation and rollback scripts.
+AsimovDataAccessTools      PowerShell; C#/.NET API clients; Cosmos and ADLS
+                           share management; Entra security-group management;
+                           Kusto-backed request triage.
+  Purpose: Triages and implements storage-share/access requests end to end.
+AuditLogging               C#/.NET SDK and tests; OpenTelemetry.Geneva.Audit;
+                           NuGet packaging.
+  Purpose: Produces standardized structured audit records for service operations.
+CoA                        PowerShell; C#/.NET ADL/Cosmos export API tests;
+                           SCOPE; CSV.
+  Purpose: Includes storage export API tests, Gen2 configuration updates,
+  missing-extent repair scripts and storage-monitoring setup.
+EO                         PowerShell; CSV and text-based operational inputs.
+  Purpose: Supports group/share flattening and ADLS ACL synchronization.
+ModifyACLs                 PowerShell; C#; ADLS ACL tooling; JSON/CSV.
+  Purpose: Applies and manages storage access-control-list changes.
+Scripts                    Shared PowerShell scripts/modules; KQL; SQL.
+  Purpose: Collects reusable engineering, build and operational helper scripts.
+SFI-5.1.1                  PowerShell adoption/operational scripts; CSV inputs.
+  Purpose: Supports SFI 5.1.1 adoption and persistent-access removal workflows.
+VCAdmin                    PowerShell; JSON/CSV administration inputs.
+  Purpose: Provides Cosmos virtual-cluster administration scripts/configuration.
+KustoToLogAnalyticsIngestion
+                           Local folder exists, but no tracked files were
+                           found in this inventory; implementation unverified.
+  Purpose: Not verified; the folder name suggests Kusto-to-Log-Analytics
+  ingestion, but no implementation was established.
+
+5. SHARED DEVELOPMENT, BUILD, RELEASE AND TEST TOOLS
+
+Languages and data formats:
+- C#, .NET, SCOPE, TypeScript/JavaScript, PowerShell, SQL and KQL.
+- XML schemas, JSON, YAML and CSV.
+
+Development:
+- Visual Studio 2022 Enterprise.
+- SCOPE Studio.
+- Visual Studio Code and its SCOPE extension were used in the Census testing
+  discussed in this conversation.
+- Git and Azure DevOps repositories, pull requests and work items.
+
+Build and packages:
+- .NET SDK, MSBuild and NuGet.
+- Node.js, Node Version Manager, npm/Yarn, TypeScript compiler and ESLint.
+- T4 templates/code generation where present.
+- 7-Zip for build/package prerequisites.
+- Repository entry points: init.cmd, restore_nugets.cmd and build.cmd.
+
+Deployment and orchestration:
+- Azure Data Factory pipelines and triggers.
+- ARM templates.
+- 1Click deployment generation with ms-dang/ms-edp.
+- ExpressV2 (Ev2) and Ev2 PowerShell cmdlets.
+- Azure DevOps OneBranch build pipelines and release pipelines.
+- Entry points include package-app.cmd, package-all-manual.cmd,
+  oneclick-dataapps.cmd, oneclick-services.cmd and oneclick-infra.cmd.
+
+Data processing and operations:
+- Cosmos/SCOPE and Azure Data Lake/ADLA job tooling.
+- Azure Data Explorer/Kusto and KQL.
+- Azure CLI and REST APIs were used for Census investigation and PR updates.
+- Azure Functions are explicitly documented for ObservabilityDataModeling.
+
+Testing:
+- Component-specific C#/.NET unit-test projects.
+- TypeScript compilation and ESLint in deployment packages.
+- SCOPE compilation and isolated ad hoc pipeline-output validation.
+- Do not assume one test framework or target framework applies to every project.
+
+6. WORK CONFIRMED IN THIS CONVERSATION
+
+Census region-attribute work:
+- PBI 40907770: Add Default Region and Device Set up Region attributes.
+  https://dev.azure.com/msazure/One/_workitems/edit/40907770
+- PR 18187333: Census: add DefaultRegion and DeviceSetupRegion.
+  https://dev.azure.com/msazure/One/_git/Seldon/pullrequest/18187333
+- Work discussed: schema/projection review, impacted-trigger tracing,
+  Dev source diagnostics, production ad hoc extraction and output validation,
+  preparation of an ad hoc transform script, and PR testing updates.
+- Tools used: VS Code, SCOPE scripts and Scope/Scope.Adl clients,
+  Cosmos/ADLA/ADLS, Azure Data Factory metadata, Azure CLI/REST,
+  Git, PowerShell, XML schemas and CSV reports.
+- Test coverage and execution status vary by script; generating a script
+  does not establish that its job ran or passed.
+
+7. FY27 BACKLOG CONTEXT AND ADDITIONAL PROJECT DETAILS
+
+Source backlog:
+https://msazure.visualstudio.com/One/_sprints/backlog/EnterpriseDataPlatform/One/FY27/
+
+Checked: December 10, 2026.
+The team backlog includes multiple area paths, not just Seldon. The highlights
+below focus on work relevant to this repository or its adjacent platform.
+States are Azure Boards labels at the time checked, not independent validation
+of deployment or delivery. New/Committed work must not be read as implemented.
+These are team initiatives, not an attribution of all work to Li Guo.
+Where descriptions were empty, summaries are limited to titles and child items.
+
+Census and device-data evolution
+-------------------------------
+- Device Census updates (40907747; New):
+  Tracks changes to device Census attributes. Child PBI 40907770 (New) adds
+  Default Region and Device Set up Region. Its description includes a Census.OS
+  example with the new attributes, providing upstream event-schema context.
+  Related repository area: src\DataApps\Census.
+  https://dev.azure.com/msazure/One/_workitems/edit/40907747
+  https://dev.azure.com/msazure/One/_workitems/edit/40907770
+
+- vNext Asimov Census using Delta Table (39434246; Committed):
+  Extends Census planning toward Delta Lake. Child work includes a completed
+  pipeline POC investigation (38807379), completed production benchmarking
+  (39494702), and committed pipeline design (39865963).
+  This is distinct from assuming the current SCOPE/.ss pipeline has migrated.
+  https://dev.azure.com/msazure/One/_workitems/edit/39434246
+
+- Low-latency WIP Census dimension (39868058; New):
+  Proposes a smaller WIP-only dimension refreshed within a 1-2 hour SLA for
+  Canary DeviceInventory processing. Requested attributes include OS build,
+  revision, branch, ring and device class. The intent is to avoid repeated
+  full-Census scans and stale snapshots while reducing cost and latency.
+  Related areas: Census, DeviceInventory and shared dimensions.
+  https://dev.azure.com/msazure/One/_workitems/edit/39868058
+
+- Azure Census Updates (40516820; Committed):
+  Includes addressing Azure Guest VM underrepresentation associated with
+  Geneva snapshots and missing VMUId correlation (39968231; Committed).
+  Migration of AzureComputeHBAvailabilityPath is marked Done (40516671).
+  Related repository area: src\DataApps\AzureCensus.
+  https://dev.azure.com/msazure/One/_workitems/edit/40516820
+
+Storage, compute and access modernization
+----------------------------------------
+- Cosmos Store migration to ADLS Gen2 (38615449; New), SSv5 file handling in
+  ADLS Gen2 (38615487; New), and CoA Compute Migration (38615535; New):
+  Separate migration tracks covering storage, structured-stream file handling
+  and compute. Titles establish intent; detailed implementation was not
+  established by the retrieved descriptions.
+  Related areas: Cooking, Infra, migration tools and CoA utilities.
+  https://dev.azure.com/msazure/One/_workitems/edit/38615449
+  https://dev.azure.com/msazure/One/_workitems/edit/38615487
+  https://dev.azure.com/msazure/One/_workitems/edit/38615535
+
+- ADLS Gen2 access control (39281514; New):
+  Child work records completed access-control design investigation (39281515)
+  and ACL deployment integration in Seldon RT (39281529). Cross-tenant access
+  implementation in Blueshift Gen2 is Active (39281522).
+  Related areas: Infra deployment, access tools and ACL administration.
+  https://dev.azure.com/msazure/One/_workitems/edit/39281514
+
+- Access operational readiness and cutover (38615865; New):
+  Its description targets moving all Asimov data-access requests to wAccess,
+  retiring legacy SharePoint share management, and establishing support/SLA
+  processes. Acceptance includes 100% request coverage and live SLA/IcM support.
+  This adds business context to AsimovDataAccessTools; it does not prove that
+  this repository contains the complete wAccess implementation.
+  https://dev.azure.com/msazure/One/_workitems/edit/38615865
+
+Policy, privacy and security
+---------------------------
+- Asimov Job Policy Engine / ASGARD (39491169; Committed):
+  Child items marked Done cover an Azure Function foundation, minimal
+  policy-rule enforcement, controlled rollout readiness and Azure Storage
+  policy configuration. New items cover safe live enforcement for Asimov VCs,
+  reusable Universal Package distribution, and partner alerts/dashboards.
+  Platform-adjacent context; no dedicated source folder was verified here.
+  https://dev.azure.com/msazure/One/_workitems/edit/39491169
+
+- Delta/Parquet support for NGP deletion (39882243; New):
+  The description states that NGP deletion currently supports .ss and should
+  also support Delta tables. This is a requested extension, not confirmation
+  that Delta deletion already works.
+  Related areas: Ngp.Delete and DeletePipeline.V2.
+  https://dev.azure.com/msazure/One/_workitems/edit/39882243
+
+- Asimov SFI Compliance (37645156; New) and EDP SFI Compliance (38173076; New):
+  Umbrella security/compliance tracking. These provide wider context for
+  identity, credential, access-removal and deployment-safety work; they are
+  broader than the SFI-5.1.1 tools folder alone.
+  https://dev.azure.com/msazure/One/_workitems/edit/37645156
+  https://dev.azure.com/msazure/One/_workitems/edit/38173076
+
+Monitoring, runtime upgrades and engineering productivity
+--------------------------------------------------------
+- EDP onboarded event and stream usage monitoring (40456863; New):
+  Tracks usage visibility, including a New child item to enable a Spark
+  listener for an HDInsight cluster (40456892).
+  Adjacent to the repository's observability/metrics work; this does not
+  establish that ObservabilityDataModeling implements the Spark listener.
+  https://dev.azure.com/msazure/One/_workitems/edit/40456863
+
+- Upgrade to NET10 (40846867; New):
+  Includes a New item to update assemblies from .NET Framework to .NET 10
+  (39722495). This is a modernization goal, not the current runtime of every
+  project in the repository.
+  https://dev.azure.com/msazure/One/_workitems/edit/40846867
+
+- SCOPE job optimizations (40916771; New):
+  Tracks SCOPE optimization work, with child item 40916767 also New.
+  Retrieved titles do not identify specific optimization techniques.
+  https://dev.azure.com/msazure/One/_workitems/edit/40916771
+
+- Copilot SCOPE skills library (40953293; New):
+  Tracks reusable Copilot guidance/skills for SCOPE, with child 40953302 New.
+  The exact deliverables were not detailed in the retrieved description.
+  https://dev.azure.com/msazure/One/_workitems/edit/40953293
+
+- Asimov MCP Server (38616039; New):
+  A backlog initiative for an Asimov MCP server; implementation scope was not
+  described in the retrieved item and should not be inferred as delivered.
+  https://dev.azure.com/msazure/One/_workitems/edit/38616039
+
+- Move GenevaSll pipeline to Augur (39951216; New):
+  A planned platform move relevant to the GenevaSllCooker area; the title alone
+  does not specify the target implementation or completed migration steps.
+  https://dev.azure.com/msazure/One/_workitems/edit/39951216
+
+8. LI GUO'S ASSIGNMENT-SUPPORTED PROJECTS: FY22 Q4 THROUGH FY27
+
+Historical review performed December 10, 2026.
+
+Coverage and attribution:
+- Queried Azure Boards project One using the verified Li Guo identity.
+- Found 513 items retaining Li Guo as assignee: 86 Product Backlog Items,
+  39 bugs and 388 tasks. These span the Gallium through FY27 iterations.
+- An additional historical-assignment query found 10 project-level items
+  previously assigned to Li Guo but now reassigned. These are identified below
+  where relevant; historical assignment does not imply current ownership.
+- Older calendars use codenames, not FY labels: Copper covers CY22Q2/Q3,
+  Zinc CY22Q4/CY23Q1, Gallium CY23Q2/Q3, Germanium CY23Q4/CY24Q1,
+  Dilithium CY24Q2/Q3, Selenium CY24Q4/CY25Q1, Bromine CY25Q2/Q3,
+  and Krypton CY25Q4/CY26Q1. FY26/FY27 paths were also checked.
+- FY22 Q4 maps to CY22Q2. No matching items were found in Copper or Zinc;
+  an additional early-created-item historical-assignment check in the team's
+  DeviceTelemetry area also returned no matches. Earliest matching scheduled
+  work found is CY23Q2 (FY23 Q4). This is an evidence gap, NOT proof that
+  Li Guo had no projects in FY22 Q4 through FY23 Q3.
+- This is a themed summary, not 523 distinct projects. Recurring tasks,
+  rollout steps and bugs are grouped into their underlying initiatives.
+- Assignment establishes recorded involvement, not sole authorship or project
+  leadership. States below are current Boards labels, not audited outcomes.
+- The main inventory covers current assignments; reassigned project-level
+  items were checked within DeviceTelemetry. Reassigned tasks, deleted items,
+  work moved outside these iteration trees, and other organizations may be
+  missing. This is not a complete reconstruction of every historical revision.
+
+A. ACCESS GOVERNANCE, CONSENT AND COMPLIANCE
+
+1) ACL consolidation and standard security-group automation
+   Work: Standardized share/folder permissions, nested nonstandard groups into
+   standard groups, generated batched update/removal/rollback scripts, improved
+   audit logs and validated execution across virtual clusters.
+   Evidence: 23126031, 23925606 and 24390133 are Done. Supporting tasks cover
+   recursive ACLs, certificate/service-principal sign-in, VM execution and
+   provisioning-error checks.
+   Tools: PowerShell, CSV-driven batch generation, Cosmos/ADLS ACLs,
+   Entra security groups and execution/audit logs.
+   https://dev.azure.com/msazure/One/_workitems/edit/23126031
+   https://dev.azure.com/msazure/One/_workitems/edit/24390133
+
+2) DMA data-island access migration and out-of-scope share automation
+   Work: Ported access to new data islands and automated share requests outside
+   wAccess scope. Recorded tasks cover tenant/group lookup, share creation,
+   master-input generation, backups, permission updates and end-to-end testing.
+   Evidence: 24826554 is Done; 25305767 is Done and historically assigned to
+   Li Guo. Work also includes usage-gbl/usage-dma access (26547607; Done).
+   Tools: PowerShell, Cosmos shares, ADLS ACLs, CSV inputs and security groups.
+   https://dev.azure.com/msazure/One/_workitems/edit/24826554
+   https://dev.azure.com/msazure/One/_workitems/edit/25305767
+
+3) AME share-tag updates and ADLS access porting
+   Work: Updated share tags for Asimov VCs, applied standard group hierarchies,
+   supported exemptions, created missing groups and validated PPE/Prod porting.
+   Included cleanup of obsolete shares and unnecessary/empty access groups.
+   Evidence: 29878095, 30113834, 31334475 and 33968534 are Done.
+   Items 28670644/28670649 are Done with historical Li Guo assignment.
+   Tools: PowerShell, KQL validation, Cosmos/ADLS, Entra groups and CSV.
+   https://dev.azure.com/msazure/One/_workitems/edit/33968534
+
+4) Consent-level access porting, Phase 2
+   Work: Analyzed flattened groups, corrected folder/group mappings and moved
+   permissions from the TelemetryConsent hierarchy to required folders.
+   Evidence: 33477892 and 34572991 are Done, with supporting porting scripts
+   and production-execution tasks.
+   Tools: PowerShell, ADLS ACLs, Cosmos share tags and group membership.
+   https://dev.azure.com/msazure/One/_workitems/edit/34572991
+
+5) AARM consent-level physical partitioning and enforcement
+   Work: Split AARM data by consent, updated views with consent parameters,
+   created shares/groups, ported access and tested partition counts and views.
+   Follow-up work fixed date-range stream resolution, removed temporary access
+   and addressed PPE input/Constrained Language issues.
+   Evidence: 35821189, 38195928 and enforcement Phase 2 item 38602007 are Done.
+   Tools: SCOPE scripts/views, PowerShell, ADLS/Cosmos, Entra groups and
+   Microsoft Graph membership queries. Also included wiki and alert updates.
+   https://dev.azure.com/msazure/One/_workitems/edit/35821189
+   https://dev.azure.com/msazure/One/_workitems/edit/38602007
+
+6) Secret elimination and managed-identity migration
+   Work: Replaced app-secret authentication for Azure Census Cosmos/Kusto
+   transfers and staging ingress/egress; cleaned obsolete resources.
+   Evidence: 28113028, 28113039, 28528035, 28620885 and 28620888 are Done.
+   Cosmos-file Ev2 secret-removal item 28351681 is Done with historical
+   Li Guo assignment.
+   Tools: Managed identities/MSI, Entra application configuration, ADF,
+   Cosmos/Kusto transfers, Ev2 and PowerShell.
+   https://dev.azure.com/msazure/One/_workitems/edit/28113028
+   https://dev.azure.com/msazure/One/_workitems/edit/28620885
+   https://dev.azure.com/msazure/One/_workitems/edit/28351681
+
+7) First-party images, Trusted Launch, VMSS and vulnerability remediation
+   Work: Migrated image usage, enabled Trusted Launch, addressed VM/VMSS
+   upgrade failures, updated images/code references and removed obsolete pools.
+   Evidence: 28817074, 30180407, 30796301, 32155649 and 37725312 are Done.
+   Related patch/container-remediation items recur through FY27.
+   Tools: PowerShell, 1P image galleries, Azure Batch/VMSS, KQL, S360/SFI,
+   image/runtime updates and infrastructure deployment scripts.
+   https://dev.azure.com/msazure/One/_workitems/edit/32155649
+   https://dev.azure.com/msazure/One/_workitems/edit/37725312
+
+8) Azure Security Pack remediation and configuration persistence
+   Work: Investigated missing/misconfigured security agents, adapted scripts
+   for SAW use, remediated identities/monitoring extensions, and persisted
+   configuration so deployments would not overwrite portal remediation.
+   Evidence: 39214965, 39460037 and 40394574 are Done; 39881326 is Committed.
+   Tools: PowerShell, Azure VM/VMSS and Batch configuration, Geneva extensions,
+   deployment templates and SFI/S360 remediation workflows.
+   https://dev.azure.com/msazure/One/_workitems/edit/39214965
+   https://dev.azure.com/msazure/One/_workitems/edit/39881326
+
+B. CENSUS, DIMENSIONS AND PARTNER DATA
+
+9) DimOSVersion Windows Moments and release support
+   Work: Used build/revision plus experiment/velocity flags to distinguish
+   Windows Moments; added ExpId, Moment and MomentName, adjusted keys and
+   staging, and updated Kusto egress. Later work covered 24H2 and Server 2025.
+   Evidence: 24390231, 24958848, 28723209 and 30254782 are Done.
+   Future MC API automation item 25755159 is New and was previously assigned
+   to Li Guo; do not treat that automation as delivered.
+   Tools: C# dimension-key logic, SCOPE, MasterData/SQL, XML schemas and Kusto.
+   https://dev.azure.com/msazure/One/_workitems/edit/24390231
+   https://dev.azure.com/msazure/One/_workitems/edit/30254782
+
+10) Application dimension enrichment for Chinese applications
+    Work: Processed partner application lists, added missing publisher/developer
+    entries, prepared bulk SQL updates and performed post-update checks.
+    Evidence: 24312031 and 30668463 are Done.
+    Tools: MasterData, SQL bulk scripts, application reference tables and
+    partner-list preprocessing.
+    https://dev.azure.com/msazure/One/_workitems/edit/30668463
+
+11) CustomerDeviceMappingLatest performance optimization
+    Work: Addressed expensive device-mapping heuristics, including exclusion
+    of local-user IDs, reducer changes, data profiling and runtime comparisons.
+    Local-user identifiers can aggregate unrelated devices into huge groups.
+    Evidence: 25608064 and follow-up 27107587 are Done.
+    Tools: SCOPE, reducers, data profiling, Xflow/ADF comparisons and alerts.
+    https://dev.azure.com/msazure/One/_workitems/edit/25608064
+
+12) IsWindows365Device Census attribute
+    Work: Added the Census.Enterprise boolean attribute, handled schema/Kusto
+    changes, investigated missing values and deployed a follow-up hotfix.
+    Evidence: 32959955 and missing-population bug 33696311 are Done.
+    Tools: Census SCOPE pipeline, schemas, Kusto tables and deployment scripts.
+    https://dev.azure.com/msazure/One/_workitems/edit/32959955
+
+13) Commercial/education segmentation and device TPID mapping
+    Work: Updated commercial and education signals using WDP, removed deprecated
+    segmentation fields, added explicit undefined semantics and changed TPID
+    sourcing. Tasks include cutover handling, tests, Kusto changes and wiki work.
+    Evidence: 36733556, 34862573 and 37643779 are Done.
+    Tools: Census transformations/views, WDP/IDEAs source integration, SCOPE,
+    Kusto egress and deployment validation.
+    https://dev.azure.com/msazure/One/_workitems/edit/36733556
+    https://dev.azure.com/msazure/One/_workitems/edit/34862573
+
+14) DefaultRegion and DeviceSetupRegion Census attributes
+    Work: Adds the two region columns and validates populated extraction and
+    pipeline propagation. Current conversation records the isolated tests.
+    Evidence: 40907770 is New; code-change task 41010901 also exists.
+    This remains work in progress, not a verified end-to-end correctness pass.
+    Tools: SCOPE, Census schemas, ADLA/Cosmos, CSV validation and Azure DevOps.
+    https://dev.azure.com/msazure/One/_workitems/edit/40907770
+
+15) Watson snapshot integration
+    Work: Replaced reliance on an intermediate Watson stream with the snapshot
+    API, compared old/new column mappings, tested in PPE and validated Prod.
+    Evidence: 35622602 is Done.
+    Tools: Snapshot API integration, data-view/schema mapping and PPE/Prod tests.
+    https://dev.azure.com/msazure/One/_workitems/edit/35622602
+
+16) AARM application reliability and crash/hang session attributes
+    Work: Added interactiveSessionsCountWithCrash and
+    interactiveSessionsCountWithHang for crash-free/hang-free session-rate
+    reporting; tested application views and investigated low/missing counts.
+    Evidence: 37426706 is Done; related count bugs 35956153 and 36269684
+    are also Done.
+    Tools: SCOPE reliability processing/views, ad hoc queries and wiki updates.
+    https://dev.azure.com/msazure/One/_workitems/edit/37426706
+
+17) Reverse-IP provider/schema compatibility
+    Work: Addressed upstream RevIP changes: PropertyBag removal and changed
+    country information for IPs used across multiple countries.
+    Evidence: 30366057 and 30803036 are Done with historical Li Guo assignment.
+    Descriptions establish the upstream changes; exact downstream code changes
+    were not verified in this review.
+    Related areas: GeoLocation/RevIP and their data consumers.
+    https://dev.azure.com/msazure/One/_workitems/edit/30366057
+    https://dev.azure.com/msazure/One/_workitems/edit/30803036
+
+C. PIPELINE MIGRATION, RELIABILITY AND OBSERVABILITY
+
+18) SLL Cooker migration from Xflow to ADF
+    Work: Built prepare/cook pipelines and triggers, compared job mappings,
+    tested Dev and rolled through PPE/Prod.
+    Evidence: 24911527 and 27107646 are Done. Earlier item 24092113 is Removed,
+    so it is not separately counted as a completed project.
+    Tools: ADF pipelines/triggers, SCOPE cooking jobs and deployment templates.
+    https://dev.azure.com/msazure/One/_workitems/edit/27107646
+
+19) Common Dimensions migration from Xflow to ADF
+    Work: Defined pipeline dependencies, parameters, triggers, linked services
+    and datasets, with environment testing and script distribution.
+    Evidence: 27598981 is Done; related tracker 27812958 is Removed, although
+    its assigned child tasks record migration activity.
+    Tools: ADF, SCOPE dimensions, Azure Storage and deployment configuration.
+    https://dev.azure.com/msazure/One/_workitems/edit/27598981
+
+20) External-source replacement and data-ingress continuity
+    Work: Updated dependencies on deprecated IDEAs datasets and replaced
+    FDL-sourced assets retired from EDL. Tasks cover native-text versus
+    Avro/Delta representation, linked services, dynamic paths and PPE testing.
+    Evidence: 23125945, 24092046, 25995184 and 27362841 are Done.
+    Tools: ADF pipelines/data flows, SCOPE, linked services, FDL/EDL sources,
+    source-format mapping and parity testing.
+    https://dev.azure.com/msazure/One/_workitems/edit/23125945
+    https://dev.azure.com/msazure/One/_workitems/edit/25995184
+
+21) Fabric ingress/egress integration
+    Work: Investigated the Fabric approach and gaps, configured managed-identity
+    access and fixed deployment/code mismatches for ingress and egress.
+    Evidence: 29251176 and 29729458 are Done.
+    Tools: Microsoft Fabric integration, ADF/data-movement configuration,
+    managed identities and ARM/deployment artifacts.
+    https://dev.azure.com/msazure/One/_workitems/edit/29729458
+
+22) Legacy-alert migration and source/feed monitoring
+    Work: Moved legacy CSM/Xmon/Xflow alerts toward observability, generated
+    missing metrics, removed duplicates/stale alerts and fixed false positives.
+    Added monitoring for Census external sources and the AppUsage NGP feed.
+    Evidence: 27618908 and 28042995 are Done; broad migration tracker 31334206
+    is In Review. Individual completed alerts do not imply the tracker is done.
+    Tools: MetricsGenerator/MetricsUploader, KQL/Kusto, alert configuration,
+    ADF and observability deployment templates.
+    https://dev.azure.com/msazure/One/_workitems/edit/31334206
+    https://dev.azure.com/msazure/One/_workitems/edit/28042995
+
+23) NGP delete-processor monitoring, reporting and alerting
+    Work: Added snapshot/discover latency and report metadata; database
+    CPU/storage/log alerts; minimum DateId lag and high-volume metrics;
+    Power BI failure trends; TSGs and IcM workflow improvements.
+    Evidence: 39863833, 40892720 and 40893153 are Done.
+    Trackers 39881315/40909887 remain Committed. Tasks for additional queue
+    alerts and delete/compact/ack latency uploaders are In Progress.
+    Tools: C# database scanner/metrics work, Kusto/KQL, MetricsUploader,
+    ADF/ADLA failure data, Power BI, ARM alerts and IcM.
+    https://dev.azure.com/msazure/One/_workitems/edit/39881315
+    https://dev.azure.com/msazure/One/_workitems/edit/40909887
+    https://dev.azure.com/msazure/One/_workitems/edit/40893153
+
+24) Production reliability, cost cleanup and engineering helpers
+    Work: Fixed cooker/trigger/schema/resource-version issues, reviewed
+    retention/storage savings, disabled unused egress triggers/alerts and
+    added Dev-health/local-build helper tasks.
+    Evidence: 38709395 (sparse-mode prepare fix), 34324578 (egress savings)
+    and resource-version hotfix 36776215 are Done. Dev-health/build helper
+    tasks are 38381486/38381491.
+    Azure Census hourly metrics-trigger alignment item 40968501 is To Do.
+    Tools: SCOPE, PowerShell, ADF, configuration/resource debugging, metrics
+    and local build tooling. This category groups operational work, rather
+    than claiming a single standalone shipped product.
+    https://dev.azure.com/msazure/One/_workitems/edit/38709395
+    https://dev.azure.com/msazure/One/_workitems/edit/34324578
+    https://dev.azure.com/msazure/One/_workitems/edit/40968501
+
+9. EVIDENCE AND HOW TO INTERPRET THIS LIST
+
+Repository root:
+C:\Users\liguo1\source\repos\Seldon
+
+Primary evidence:
+- README.md: platform overview, prerequisites, build and deployment tools.
+- src\DataApps\README.md: SCOPE development and DataApps release workflow.
+- src\DataApps\Deployment\package.json
+- src\Services\Deployment\package.json
+- src\Infra\Deployment\package.json
+- src\Services\ObservabilityDataModeling\README.md
+- src\Tools\AuditLogging\README.md
+- src\Tools\AsimovDataAccessTools\README.md
+- Tracked source paths, solution/project manifests and source-file extensions.
+- Representative script, class and template names were also used to ground
+  the brief descriptions. Descriptions summarize apparent responsibility;
+  they are not a full architectural or runtime verification.
+- EnterpriseDataPlatform team area settings and FY27 Azure Boards work items,
+  retrieved read-only through Azure DevOps CLI/REST. Section 7 links sources
+  and separates backlog intent from current implementation.
+- Li Guo current-assignment and historical-assignment queries across the
+  discovered fiscal/codename iteration paths, plus selected item descriptions,
+  child tasks and states. Section 8 documents the attribution and coverage limits.
+
+This is a project-area inventory, not an exhaustive dependency/SBOM report,
+deployment-status report, or exhaustive personal project-ownership history.

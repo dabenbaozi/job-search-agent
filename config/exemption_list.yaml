@@ -1,0 +1,10 @@
+﻿exempt_companies:
+  - name: "Stripe"
+    aliases: ["Stripe, Inc."]
+    reason: "High-priority target; align with payment reliability & cooling-off window"
+  - name: "OpenRouter"
+    aliases: ["OpenRouter AI"]
+    reason: "Shared Greenhouse ATS with Stripe; prepare tailored narrative before applying"
+  - name: "WRITER"
+    aliases: ["Writer, Inc."]
+    reason: "Deep-apply target for Software Engineer, Agents (Seattle hybrid)"

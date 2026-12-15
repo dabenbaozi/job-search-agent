@@ -1,0 +1,246 @@
+ASIMOV TEAM OVERVIEW AND LI GUO'S WORK AREAS
+Prepared: December 10, 2026
+
+1. WHAT THE ASIMOV TEAM DOES
+
+The Asimov team develops and operates telemetry data-processing capabilities
+within Microsoft's Enterprise Data Platform. In the Seldon repository, this
+work supports a platform intended to provide useful telemetry insights while
+meeting security, privacy, reliability and data-sovereignty requirements.
+
+In plain English, the team helps turn large volumes of diagnostic and usage
+events into organized, reliable datasets that authorized teams can use to
+understand devices, applications and product reliability.
+
+The work represented in this repository includes:
+- Preparing and processing incoming telemetry.
+- Building device profiles, application-usage datasets and reference tables.
+- Integrating upstream sources and publishing data for downstream consumers.
+- Enforcing data-access boundaries, consent separation and deletion processing.
+- Monitoring pipelines, investigating failures and maintaining infrastructure.
+- Modernizing orchestration, authentication, deployment and operational tools.
+
+A simplified view of the platform is:
+Telemetry and external sources
+  -> preparation and processing pipelines
+  -> device/application datasets and reference dimensions
+  -> governed publication and consumption for reporting and analysis.
+
+Security, privacy, monitoring and operational support apply across this flow.
+This describes the work visible in Seldon, not a complete team charter.
+
+2. SUMMARY OF LI GUO'S RECORDED WORK
+
+Li Guo's recorded work spans data engineering, access governance, privacy,
+cloud-security improvements and production operations. The work connects
+changes inside processing scripts with the surrounding permissions,
+deployment, monitoring and validation needed to operate those changes.
+
+The following areas group related assigned work items rather than representing
+separate products or implying sole ownership of each area.
+
+3. MAIN WORK AREAS
+
+A. DEVICE CENSUS AND CUSTOMER/DEVICE CLASSIFICATION
+
+What this area does:
+Census combines device telemetry into a consistent view of device attributes
+and state. Classification and identifier mappings help downstream consumers
+interpret those devices consistently.
+
+Li Guo's recorded work:
+Added the IsWindows365Device attribute; updated commercial/education
+segmentation and device TPID mapping; and worked on DefaultRegion and
+DeviceSetupRegion. Also addressed CustomerDeviceMappingLatest performance.
+
+Why it matters:
+Consumers need accurate device attributes and mappings, without unnecessarily
+expensive processing or ambiguous treatment of missing classification data.
+
+Key tools: SCOPE, C#/.NET, XML schemas, Cosmos/ADLS, Kusto and ad hoc validation.
+Status note: The region-attribute work remains under validation in this review.
+
+B. SHARED DIMENSIONS AND REFERENCE-DATA QUALITY
+
+What this area does:
+Dimensions are shared lookup tables that give raw identifiers useful context,
+such as the Windows release or application associated with a record.
+
+Li Guo's recorded work:
+Updated DimOSVersion for Windows Moments, Windows 24H2 and Server 2025;
+enriched application records for Chinese applications; and addressed upstream
+reference-data changes, including Reverse-IP provider/schema changes.
+
+Why it matters:
+Shared definitions reduce inconsistent interpretation across consuming teams.
+
+Key tools: SCOPE, C# dimension logic, SQL/MasterData, Kusto and source validation.
+
+C. APPLICATION RELIABILITY AND WATSON DATA INTEGRATION
+
+What this area does:
+Application-reliability datasets organize crash, hang and session information
+for downstream analysis of application health.
+
+Li Guo's recorded work:
+Integrated the Watson snapshot API in place of an intermediate stream; added
+crash/hang session-count attributes for AARM reporting; and investigated missing
+or unexpectedly low reliability counts.
+
+Why it matters:
+Reliable session and failure data supports meaningful crash-free and hang-free
+session-rate calculations.
+
+Key tools: SCOPE processing/views, snapshot API integration, schema mapping
+and PPE/production validation.
+
+D. PIPELINE MIGRATION AND UPSTREAM DATA INTEGRATION
+
+What this area does:
+Pipelines coordinate when processing runs, which inputs it reads and how its
+outputs reach the next stage. Source changes can require updates throughout
+that chain.
+
+Li Guo's recorded work:
+Migrated SLL Cooker and Common Dimensions workflows from Xflow to Azure Data
+Factory; updated deprecated IDEAs/FDL/EDL dependencies; and worked on Fabric
+ingress/egress integration.
+
+Why it matters:
+These changes keep datasets available as older orchestration systems and
+upstream data interfaces are retired or changed.
+
+Key tools: Azure Data Factory, SCOPE, linked services, data flows, ARM
+configuration, managed identities and environment-specific deployments.
+
+E. DATA ACCESS, ACL STANDARDIZATION AND ACCESS MIGRATION
+
+What this area does:
+Access controls determine which identities can read or modify each dataset.
+Consistent group-based permissions make large storage environments easier to
+manage, validate and audit.
+
+Li Guo's recorded work:
+Automated ACL consolidation and standard security-group handling; migrated
+access to DMA data islands; supported share requests outside wAccess scope;
+and updated AME share tags and ADLS permissions.
+
+Why it matters:
+Authorized users and services need continued access without preserving
+unnecessary permissions or relying entirely on manual changes.
+
+Key tools: PowerShell, CSV-driven automation, Cosmos shares, ADLS ACLs,
+Entra security groups, KQL and rollback/audit scripts.
+
+F. CONSENT-BASED DATA SEPARATION AND ENFORCEMENT
+
+What this area does:
+Consent separation keeps data organized and accessible according to the
+applicable consent boundaries. It involves physical output locations as well
+as views, shares and permissions.
+
+Li Guo's recorded work:
+Ported consent-level access and implemented AARM consent partitioning and
+enforcement work. Related tasks updated views, created groups/shares, validated
+partition row counts and removed temporary access.
+
+Why it matters:
+The storage layout and access model must agree, so consumers receive the
+appropriate data rather than relying only on query-time conventions.
+
+Key tools: SCOPE scripts/views, PowerShell, Cosmos/ADLS, Entra groups and
+Microsoft Graph membership queries.
+
+G. CLOUD IDENTITY, SECURITY AND INFRASTRUCTURE COMPLIANCE
+
+What this area does:
+This area maintains the security posture of the identities and compute
+resources used to run the platform.
+
+Li Guo's recorded work:
+Removed app-secret dependencies and migrated flows to managed identities;
+supported first-party image and Trusted Launch adoption; remediated VM/VMSS
+upgrade and vulnerability issues; and addressed Azure Security Pack deployment
+and configuration persistence.
+
+Why it matters:
+Security fixes need to survive later deployments, and infrastructure must
+remain supportable as images, runtimes and authentication standards change.
+
+Key tools: PowerShell, managed identities, Entra, Azure Batch/VMSS, image
+galleries, Geneva extensions, ARM/Ev2 and SFI/S360 remediation workflows.
+
+H. OBSERVABILITY, ALERTING AND OPERATIONAL REPORTING
+
+What this area does:
+Observability shows whether pipelines are running, delivering data on time
+and accumulating failures or backlogs. Alerts connect those signals to action.
+
+Li Guo's recorded work:
+Migrated legacy alerts toward the observability framework; added source/feed
+monitoring; and enhanced NGP deletion monitoring with latency, database,
+queue-age and high-volume signals. Work also includes Power BI failure trends,
+troubleshooting guides and IcM workflow improvements.
+
+Why it matters:
+Actionable monitoring helps engineers detect delayed processing, investigate
+failures and distinguish real problems from noisy or outdated alerts.
+
+Key tools: MetricsGenerator/MetricsUploader, C# metrics components, Kusto/KQL,
+Power BI, ADF/ADLA data, ARM alert configuration and IcM.
+Status note: This is an ongoing area with both completed and in-progress items.
+
+I. PRODUCTION RELIABILITY, EFFICIENCY AND ENGINEERING AUTOMATION
+
+What this area does:
+Operational engineering addresses failures, deployment inconsistencies,
+resource conflicts, unnecessary processing and repetitive support work.
+
+Li Guo's recorded work:
+Investigated cooker and source failures, corrected resource/schema issues,
+worked on retention and unused-pipeline cleanup, and added Dev-health and
+local-build helper tasks.
+
+Why it matters:
+Reliable operations require more than implementing a feature: engineers also
+need reproducible deployments, useful diagnostics and safe recovery paths.
+
+Key tools: PowerShell, SCOPE, Git/Azure DevOps, local .NET builds, ADF,
+deployment configuration and production troubleshooting.
+
+4. SHORT REUSABLE INTRODUCTION
+
+The Asimov team builds and operates large-scale telemetry data pipelines within
+Microsoft's Enterprise Data Platform. Its work transforms diagnostic and usage
+events into governed datasets for device, application and reliability analysis.
+Li Guo's recorded contributions span Census and reference-data enhancements,
+pipeline modernization, access-control automation, consent-based data
+separation, cloud-security remediation and monitoring. This work connects data
+processing with the operational controls needed to keep the platform reliable
+and appropriately governed.
+
+5. SOURCES AND ATTRIBUTION NOTES
+
+This overview summarizes the Seldon repository documentation and the Azure
+Boards assignment review documented in the companion file:
+Li_Guo_Seldon_Projects_and_Tools.txt
+
+Representative work items:
+- Census attributes: 32959955 and 40907770.
+- Windows release dimensions: 24390231.
+- Watson integration and AARM attributes: 35622602 and 37426706.
+- ADF migration: 27107646 and 27598981.
+- Access automation and migration: 24826554 and 33968534.
+- Consent partitioning: 35821189 and 38602007.
+- Identity and security remediation: 28113028, 32155649 and 39214965.
+- NGP observability: 39881315 and 40909887.
+
+Work-item URL format:
+https://dev.azure.com/msazure/One/_workitems/edit/<ID>
+
+The review requested FY22 Q4 through FY27. Matching assignment evidence was
+found from FY23 Q4 onward; no matching records were found for the earlier
+requested period. Assignment indicates recorded involvement, not sole
+authorship, leadership or ownership of an entire team area. Work-item states
+are not independent proof of production outcomes. No unverified delivery
+metrics or quantified business impact are claimed here.

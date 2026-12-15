@@ -1,0 +1,99 @@
+candidate:
+  name: "Li Guo"
+  location: "Bellevue / Seattle, WA"
+  email: "lig098abc@gmail.com"
+  linkedin: "https://www.linkedin.com/in/li-guo-b677114a/"
+  github: "https://github.com/dabenbaozi"
+  work_authorization: "U.S. Lawful Permanent Resident (Green Card)"
+
+summaries:
+  AI_AGENT_INFRA: >
+    Software Engineer with experience across Microsoft (Asimov / Enterprise Data Platform)
+    and Visa building reliable backend/data systems, access-control and consent boundaries,
+    automated pre/post-deployment verification, and observability workflows. Experienced in
+    LLM tool-calling/agent workflows, ACL-aware retrieval/execution guardrails, evaluation
+    harnesses, and AI-assisted engineering.
+  DISTRIBUTED_SYSTEMS: >
+    Software Engineer with experience building scalable, high-reliability data pipelines,
+    access-governance and identity/security controls, and distributed backend/test
+    automation platforms at Microsoft and Visa. Skilled in C#/.NET, Python, SCOPE, Kusto/KQL,
+    SQL, Azure Data Factory, and automated production validation.
+
+skills:
+  ai_and_agents:
+    - "Python"
+    - "LLM Orchestration & Tool-Calling"
+    - "RAG & ACL Pre-Filtering Guardrails"
+    - "Automated Evaluation & Regression Gates"
+    - "GitHub Copilot & LLM-Assisted Workflows"
+  distributed_and_data:
+    - "C# / .NET"
+    - "SCOPE"
+    - "Azure Data Factory (ADF)"
+    - "Cosmos / ADLS Gen1 & Gen2"
+    - "Kusto / KQL"
+    - "SQL"
+    - "REST / gRPC APIs"
+  governance_security_and_ops:
+    - "Access Control & ACL Standardization"
+    - "Consent-Based Data Partitioning & Enforcement"
+    - "DMA / Privacy & Compliance Workflows"
+    - "Managed Identities & Security Remediation"
+    - "Pre/Post-Deployment Health Checks & Observability"
+    - "PowerShell & Azure DevOps / Ev2"
+
+experiences:
+  - id: "msft_asimov_seldon"
+    company: "Microsoft"
+    role: "Software Engineer II (Asimov Team)"
+    period: "2022 - Dec 2026"
+    location: "Redmond / Bellevue, WA"
+    tags: ["AI_AGENT_INFRA", "DISTRIBUTED_SYSTEMS", "access", "consent", "adf", "census", "observability", "security"]
+    bullets:
+      - id: "msft_acl_consent"
+        text: "Worked on access-control standardization, DMA data-island access migration, and consent-level data separation/enforcement across storage shares, security groups, and views."
+      - id: "msft_pipelines_adf"
+        text: "Migrated data workflows from Xflow to Azure Data Factory (ADF), updated upstream/source dependencies, and supported Microsoft Fabric ingress/egress integration."
+      - id: "msft_census_reliability"
+        text: "Contributed to Device Census attributes, shared dimensions (such as DimOSVersion and application/reference data), mapping performance work, and Watson/AARM reliability datasets."
+      - id: "msft_security_obs"
+        text: "Migrated authentication flows toward managed identities, supported image/security remediation and pre/post-deployment health verification, and enhanced observability/alerting across Kusto, metrics pipelines, and IcM/Power BI workflows."
+
+  - id: "visa_payments_qa"
+    company: "Visa"
+    role: "Software Engineer / Quality & Distributed Systems"
+    period: "2019 - 2022"
+    location: "Denver / Foster City / Bellevue, WA"
+    tags: ["DISTRIBUTED_SYSTEMS", "AI_AGENT_INFRA", "payments", "testing", "reliability"]
+    bullets:
+      - id: "visa_payments_core"
+        text: "Contributed to backend services and quality strategy on a high-throughput prepaid card processing platform, focusing on transaction reliability, data integrity, and compliance."
+      - id: "visa_hackathon_tool"
+        text: "Incubated an automated testing solution from a company hackathon into a multi-team engineering tool, reducing manual test effort and improving end-to-end verification coverage."
+
+projects:
+  - id: "acl_agent_eval"
+    name: "ACL-Aware Enterprise Agent & Automated Evaluation Harness"
+    tags: ["AI_AGENT_INFRA", "guardrails", "eval", "access"]
+    bullets:
+      - id: "proj_acl_agent"
+        text: "Built a multi-step tool-calling agent workflow with document-level ACL pre-filtering, structured output validation, retry/fallback handling, and an automated CI evaluation harness."
+
+education:
+  - school: "Northeastern University"
+    degree: "M.S. in Information Systems"
+    location: "Boston, MA"
+    period: "2016 - 2019"
+  - school: "University of Pittsburgh"
+    degree: "B.S. in Business Information Systems"
+    location: "Pittsburgh, PA"
+    period: "2011 - 2015"
+
+allowed_metrics:
+  - "2011"
+  - "2015"
+  - "2016"
+  - "2019"
+  - "2022"
+  - "2026"
+  - "677114"

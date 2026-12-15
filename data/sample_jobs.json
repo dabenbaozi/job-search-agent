@@ -1,0 +1,42 @@
+[
+  {
+    "job_id": "job_001",
+    "company": "Acme Agentic Cloud",
+    "title": "Senior Software Engineer, AI Agent Platform",
+    "location": "Seattle, WA (Hybrid)",
+    "base_salary_min": 195000,
+    "base_salary_max": 235000,
+    "url": "https://jobs.example.com/acme/001",
+    "jd_text": "We are building an enterprise AI agent orchestration platform. Looking for a Senior Software Engineer with strong Python and distributed systems experience to build multi-step tool-use harnesses, permission guardrails, authorization boundaries, observability, and automated evaluation pipelines."
+  },
+  {
+    "job_id": "job_002",
+    "company": "WRITER",
+    "title": "Software Engineer, Agents",
+    "location": "Seattle, WA (Hybrid)",
+    "base_salary_min": 200000,
+    "base_salary_max": 250000,
+    "url": "https://jobs.ashbyhq.com/WRITER/ce86adec",
+    "jd_text": "Build production agent harness, multi-model routing, and enterprise governance guardrails."
+  },
+  {
+    "job_id": "job_003",
+    "company": "Cascade Core Infra",
+    "title": "Staff Backend Engineer, Distributed APIs",
+    "location": "Remote (US)",
+    "base_salary_min": 210000,
+    "base_salary_max": 245000,
+    "url": "https://jobs.example.com/cascade/003",
+    "jd_text": "Seeking a backend engineer experienced in distributed systems, Go, Python, API reliability, idempotency, fault tolerance, and authorization platforms at scale."
+  },
+  {
+    "job_id": "job_004",
+    "company": "Budget Startup Co",
+    "title": "Backend Software Engineer",
+    "location": "Austin, TX (Onsite)",
+    "base_salary_min": 135000,
+    "base_salary_max": 150000,
+    "url": "https://jobs.example.com/budget/004",
+    "jd_text": "Onsite role in Austin building internal CRUD APIs."
+  }
+]
