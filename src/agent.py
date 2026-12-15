@@ -34,7 +34,7 @@ def run_pipeline() -> None:
     existing_ids = ledger.existing_job_ids()
 
     for job in jobs:
-        print(f"\n=== Processing [{job.job_id}] {job.company} — {job.title} ===")
+        print(f"\n=== Processing [{job.job_id}] {job.company} â€” {job.title} ===")
         gate = evaluate_gate(job, existing_ids, preferences, exemption_cfg)
         print(f"[Gate] {gate.action}: {gate.reason}")
 
@@ -147,7 +147,7 @@ if __name__ == "__main__":
         sys.exit(0)
     if "--sync-profile" in sys.argv:
         run_profile_sync(
-            input_dir=BASE_DIR / "inputs",
+            input_dir=BASE_DIR / "inputs/ResumeMaterials",
             profile_path=BASE_DIR / "config/profile_bank.yaml",
             preview_only="--preview" in sys.argv,
             auto_approve_all="--yes" in sys.argv,
