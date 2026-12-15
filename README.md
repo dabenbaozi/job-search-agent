@@ -6,10 +6,12 @@ An agentic workflow for technical job search that filters incoming job postings,
 
 1. Activate virtual environment:
    ` .\.venv\Scripts\Activate.ps1` 
-2. Sync new `.txt` / `.docx` files from `inputs/` into `config/profile_bank.yaml`:
-   ` python -m src.agent --sync-profile --preview` 
-   ` python -m src.agent --sync-profile` 
-3. Run unit tests and guardrail check: 
+2. Place `.txt` / `.docx` files in `inputs\ResumeMaterials` and selectively sync into `config\profile_bank.yaml`:
+   * Preview extracted candidates without modifying files:
+     `python -m src.agent --sync-profile --preview` 
+   * Interactively choose items (e.g. `1,2`, `all`, or `none`) and update `config\profile_bank.yaml` (creates `.bak` backup):
+     `python -m src.agent --sync-profile` 
+3. Run unit tests and guardrail check:
    ` python -m src.agent --test-guard` 
    ` python -m unittest discover -s tests -v` 
 
