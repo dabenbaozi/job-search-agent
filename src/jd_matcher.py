@@ -1,21 +1,27 @@
-﻿import json
 import os
-from openai import OpenAI
+import re
+from .llm_client import complete_json_task
 from .models import JobPosting, MatchAnalysis
 
 
 def _mock_match(job: JobPosting, profile: dict) -> MatchAnalysis:
     jd_lower = (job.title + " " + job.jd_text).lower()
-    ai_keywords = ["agent", "llm", "guardrail", "orchestration", "eval", "ai"]
-    is_ai = sum(1 for k in ai_keywords if k in jd_lower) >= 2
+    jd_words = set(re.findall(r"[a-z0-9#+.]+", jd_lower))
+    ai_keywords = {"agent", "agents", "llm", "guardrail", "guardrails", "orchestration", "eval", "evaluation", "ai"}
+    is_ai = len(jd_words & ai_keywords) >= 2
     archetype = "AI_AGENT_INFRA" if is_ai else "DISTRIBUTED_SYSTEMS"
 
     all_skills = []
     for grp in profile.get("skills", {}).values():
         all_skills.extend(grp)
 
-    matched_skills = [s for s in all_skills if any(tok in jd_lower for tok in s.lower().split())]
-    score = min(96, 68 + len(matched_skills) * 4)
+    matched_skills = []
+    for s in all_skills:
+        tokens = [t for t in re.findall(r"[a-z0-9#+.]+", s.lower()) if len(t) >= 2 and t not in {"and", "ops", "gen1", "gen2"}]
+        if any(tok in jd_words or tok in jd_lower for tok in tokens):
+            matched_skills.append(s)
+
+    score = min(96, 66 + len(matched_skills) * 4)
 
     matched_exp_ids = [
         exp["id"]
@@ -36,16 +42,6 @@ def analyze_jd_fit(job: JobPosting, profile: dict) -> MatchAnalysis:
     if os.getenv("USE_MOCK_LLM") == "1":
         return _mock_match(job, profile)
 
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key:
-        raise RuntimeError("OPENAI_API_KEY is not set (or set USE_MOCK_LLM=1).")
-
-    client = OpenAI(
-        api_key=api_key,
-        base_url=os.getenv("LLM_BASE_URL", "https://api.openai.com/v1"),
-    )
-    model = os.getenv("LLM_MODEL", "gpt-4o-mini")
-
     system_prompt = (
         "You are a precise technical recruiting evaluator. Compare the job description against "
         "the candidate's grounded profile_bank. Return ONLY valid JSON matching keys: "
@@ -61,14 +57,5 @@ def analyze_jd_fit(job: JobPosting, profile: dict) -> MatchAnalysis:
             for e in profile.get("experiences", [])
         ],
     }
-    resp = client.chat.completions.create(
-        model=model,
-        response_format={"type": "json_object"},
-        messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": json.dumps(user_payload, ensure_ascii=False)},
-        ],
-        temperature=0.1,
-    )
-    data = json.loads(resp.choices[0].message.content)
+    data = complete_json_task(system_prompt, user_payload, default_model="gemini-2.5-flash")
     return MatchAnalysis(**data)
